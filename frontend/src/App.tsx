@@ -19,6 +19,7 @@ import MachineMonitoring from './pages/dashboard/MachineMonitoring'
 import DataImport from './pages/dashboard/DataImport'
 import Diagnostics from './pages/dashboard/Diagnostics'
 import Maintenance from './pages/dashboard/Maintenance'
+import ActivityHistory from './pages/dashboard/ActivityHistory';
 
 import DashboardLayout from './layouts/DashboardLayout'
 
@@ -61,17 +62,17 @@ function App() {
 
           <Route
             path="diagnostics"
-            element={<Diagnostics/>}
+            element={<Diagnostics />}
           />
 
           <Route
             path="maintenance"
-            element={<Maintenance/>}
+            element={<Maintenance />}
           />
 
           <Route
             path="history"
-            element={<h1>Activity History</h1>}
+            element={<ActivityHistory />}
           />
 
           <Route

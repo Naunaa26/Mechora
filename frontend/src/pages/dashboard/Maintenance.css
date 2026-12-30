@@ -1,9 +1,19 @@
+/* Pastikan semua kotak tidak melebar keluar layar */
+.maint-container,
+.maint-container * {
+  box-sizing: border-box;
+}
+
 .maint-container {
   display: flex;
   flex-direction: column;
   gap: 20px;
   color: #e2e8f0;
   padding-bottom: 32px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
 }
 
 /* Header */
@@ -42,8 +52,9 @@
 /* 4 Kartu KPI */
 .maint-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+  width: 100%;
 }
 
 .maint-kpi-card {
@@ -51,6 +62,7 @@
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 12px;
   padding: 16px;
+  min-width: 0;
 }
 
 .maint-kpi-top {
@@ -82,6 +94,8 @@
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 12px;
   padding: 18px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .maint-card-header {
@@ -107,8 +121,10 @@
 /* Grid Tengah */
 .maint-mid-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   gap: 20px;
+  width: 100%;
+  min-width: 0;
 }
 
 /* Timeline Kalender */
@@ -118,11 +134,12 @@
   border-radius: 10px;
   padding: 12px;
   overflow-x: auto;
+  width: 100%;
 }
 
 .maint-timeline-days {
   display: grid;
-  grid-template-columns: repeat(7, minmax(72px, 1fr));
+  grid-template-columns: repeat(7, minmax(56px, 1fr));
   border-bottom: 1px solid rgba(148, 163, 184, 0.15);
   padding-bottom: 8px;
   margin-bottom: 12px;
@@ -130,13 +147,13 @@
 
 .maint-day-label {
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: #94a3b8;
 }
 
 .maint-timeline-body {
   display: grid;
-  grid-template-columns: repeat(7, minmax(72px, 1fr));
+  grid-template-columns: repeat(7, minmax(56px, 1fr));
   gap: 10px 6px;
 }
 
@@ -145,19 +162,21 @@
   border-radius: 6px;
   background: rgba(30, 41, 59, 0.85);
   border-left: 3px solid #2dd4bf;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
+  min-width: 0;
 }
 
 .maint-event strong {
   display: block;
   color: #f1f5f9;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  line-height: 1.3;
 }
 
 .maint-event small {
   color: #94a3b8;
+  display: block;
+  margin-top: 2px;
 }
 
 .event-red { border-left-color: #ef4444; }
@@ -167,7 +186,7 @@
 /* Form Cepat */
 .maint-form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 16px;
 }
@@ -178,10 +197,12 @@
   gap: 5px;
   font-size: 0.76rem;
   color: #94a3b8;
+  min-width: 0;
 }
 
 .maint-field select,
 .maint-field input {
+  width: 100%;
   background: #090e17;
   border: 1px solid rgba(148, 163, 184, 0.25);
   border-radius: 7px;
@@ -214,6 +235,8 @@
 
 /* Tabel */
 .maint-table-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
 }
 
@@ -230,6 +253,7 @@
   text-transform: uppercase;
   padding: 10px 12px;
   border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  white-space: nowrap;
 }
 
 .maint-table td {
@@ -262,6 +286,7 @@
   font-weight: 700;
   border: 1px solid transparent;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .stat-in-progress {
@@ -286,16 +311,16 @@
 /* Responsif untuk layar kecil/HP */
 @media (max-width: 1024px) {
   .maint-kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .maint-mid-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 640px) {
   .maint-kpi-grid,
   .maint-form-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

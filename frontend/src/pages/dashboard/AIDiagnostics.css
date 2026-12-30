@@ -1,0 +1,388 @@
+.ad-page {
+  width: 100%;
+  color: #f1f5f9;
+  animation: ad-fade-in 0.5s ease both;
+}
+
+.ad-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.ad-heading h1 {
+  font-size: clamp(26px, 3vw, 36px);
+  margin: 0 0 8px;
+}
+
+.ad-heading p {
+  color: #94a3b8;
+  margin: 0;
+}
+
+.ad-mode {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #00d4c830;
+  background: #00d4c810;
+  color: #00d4c8;
+  padding: 10px 16px;
+  font-size: 13px;
+  border-radius: 30px;
+}
+
+.ad-mode span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00d4c8;
+  animation: ad-pulse 2s infinite;
+}
+
+.ad-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.ad-card {
+  min-width: 0;
+  background: linear-gradient(145deg, #101f30, #0c1825);
+  border: 1px solid #ffffff12;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.ad-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+  color: #00d4c8;
+}
+
+.ad-card-heading h2 {
+  font-size: 19px;
+  color: #f1f5f9;
+  margin: 0;
+}
+
+.ad-card label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.ad-card select {
+  width: 100%;
+  padding: 14px;
+  color: #f1f5f9;
+  background: #0b1827;
+  border: 1px solid #ffffff20;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ad-card select:focus {
+  border-color: #00d4c8;
+}
+
+.ad-machine {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.ad-machine h3 {
+  font-size: 20px;
+  margin: 0 0 7px;
+}
+
+.ad-machine p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 0;
+}
+
+.ad-status {
+  font-size: 12px;
+  border: 1px solid currentColor;
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+.ad-page .normal {
+  color: #4ade80;
+  background: #4ade8010;
+}
+
+.ad-page .warning {
+  color: #fbbf24;
+  background: #fbbf2410;
+}
+
+.ad-page .critical {
+  color: #f87171;
+  background: #f8717110;
+}
+
+.ad-sensors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.ad-sensor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #00d4c808;
+  border: 1px solid #00d4c820;
+  border-radius: 10px;
+  padding: 15px;
+}
+
+.ad-sensor svg {
+  color: #00d4c8;
+}
+
+.ad-sensor span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.ad-sensor strong {
+  font-size: 19px;
+  color: #f1f5f9;
+}
+
+.ad-run-button {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #00d4c8;
+  color: #070f1a;
+  border: none;
+  border-radius: 10px;
+  padding: 15px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.ad-run-button:hover {
+  background: #51fff3;
+  box-shadow: 0 0 25px #00d4c830;
+  transform: translateY(-2px);
+}
+
+.ad-run-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ad-note {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.7;
+  text-align: center;
+  margin: 15px 0 0;
+}
+
+.ad-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 300px;
+  padding: 25px;
+}
+
+.ad-brain-icon {
+  display: grid;
+  place-items: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #00d4c810;
+  border: 1px solid #00d4c830;
+  color: #00d4c8;
+  animation: ad-pulse 2.5s infinite;
+}
+
+.ad-empty h3 {
+  margin: 25px 0 10px;
+  font-size: 21px;
+}
+
+.ad-empty p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 320px;
+}
+
+.ad-result {
+  animation: ad-fade-in 0.5s ease both;
+}
+
+.ad-result-status {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.ad-result-status svg {
+  flex-shrink: 0;
+}
+
+.ad-result-status span {
+  font-size: 12px;
+}
+
+.ad-result-status h3 {
+  font-size: 17px;
+  color: inherit;
+  margin: 7px 0 0;
+}
+
+.ad-result-section {
+  margin-top: 22px;
+  border-top: 1px solid #ffffff12;
+  padding-top: 20px;
+}
+
+.ad-result-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  color: #f1f5f9;
+}
+
+.ad-result-section h3 svg {
+  color: #00d4c8;
+}
+
+.ad-result-section p {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.ad-decision-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.ad-decision-buttons button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.ad-approve,
+.ad-decision.approved {
+  background: #4ade8015;
+  border: 1px solid #4ade8050;
+  color: #4ade80;
+}
+
+.ad-reject,
+.ad-decision.rejected {
+  background: #f8717115;
+  border: 1px solid #f8717150;
+  color: #f87171;
+}
+
+.ad-decision-buttons button:hover {
+  transform: translateY(-3px);
+}
+
+.ad-decision {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+@keyframes ad-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ad-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 #00d4c840;
+  }
+
+  50% {
+    box-shadow: 0 0 0 10px #00d4c800;
+  }
+}
+
+@media (max-width: 1100px) {
+  .ad-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .ad-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ad-card {
+    padding: 17px;
+  }
+
+  .ad-sensors {
+    grid-template-columns: 1fr;
+  }
+
+  .ad-decision-buttons {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-page,
+  .ad-page * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

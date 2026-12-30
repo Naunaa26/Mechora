@@ -1,146 +1,252 @@
-import { useState, type FormEvent } from "react";
-import { Bell, Gauge, Save, User, type LucideIcon } from "lucide-react";
-import "./Settings.css";
+import { useEffect, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { onAuthStateChanged, signOut } from 'firebase/auth'
+import type { User } from 'firebase/auth'
 
-const DEFAULTS = {
-    name: "Admin",
-    email: "admin@mechora.com",
-    role: "Supervisor",
-    maxTemperature: "85",
-    maxVibration: "4.5",
-    criticalAlerts: true,
-    maintenanceReminder: true,
-    emailReport: false,
-};
+import {
+  UserRound,
+  ShieldCheck,
+  Database,
+  Monitor,
+  LogOut,
+  Mail,
+  CheckCircle2,
+} from 'lucide-react'
 
-type SettingsData = typeof DEFAULTS;
-type ToggleKey = "criticalAlerts" | "maintenanceReminder" | "emailReport";
+import { auth } from '../../services/firebase'
+import { recordActivity } from '../../services/activityData'
 
-const STORAGE_KEY = "mechora-settings";
+import './Settings.css'
 
-const TOGGLES: { key: ToggleKey; title: string; description: string }[] = [
-    { key: "criticalAlerts", title: "Critical alerts", description: "Notify me when a machine is in critical condition." },
-    { key: "maintenanceReminder", title: "Maintenance reminders", description: "Remind me before scheduled maintenance." },
-    { key: "emailReport", title: "Weekly email report", description: "Send a weekly summary to my email." },
-];
+function Settings() {
+  const navigate = useNavigate()
 
-const loadSettings = (): SettingsData => {
+  const [user, setUser] = useState<User | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [loggingOut, setLoggingOut] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser)
+      setLoading(false)
+    })
+
+    return unsubscribe
+  }, [])
+
+  const displayName =
+    user?.displayName ||
+    user?.email?.split('@')[0] ||
+    'Workspace User'
+
+  const initial = displayName.charAt(0).toUpperCase()
+
+  const signInMethod = user?.providerData.some(
+    (provider) => provider.providerId === 'password'
+  )
+    ? 'Email / Password'
+    : 'Other provider'
+
+  async function handleLogout() {
+    setLoggingOut(true)
+    setError('')
+
     try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? { ...DEFAULTS, ...JSON.parse(saved) } : DEFAULTS;
+      await signOut(auth)
+
+      recordActivity(
+        'Authentication',
+        'User Signed Out',
+        'The current workspace session was ended.'
+      )
+
+      navigate('/login', { replace: true })
     } catch {
-        return DEFAULTS;
+      setError('Unable to sign out. Please try again.')
+    } finally {
+      setLoggingOut(false)
     }
-};
+  }
 
-function SectionTitle({ icon: Icon, title, description }: { icon: LucideIcon; title: string; description: string }) {
-    return (
-        <div className="st-section-title">
-            <div className="st-icon">
-                <Icon size={22} />
+  return (
+    <main className="st-page">
+      <div className="st-heading">
+        <h1>Settings</h1>
+
+        <p>
+          Manage your account and workspace information.
+        </p>
+      </div>
+
+      <div className="st-grid">
+        <section className="st-card">
+          <div className="st-card-heading">
+            <UserRound size={23} />
+            <h2>Account Profile</h2>
+          </div>
+
+          {loading ? (
+            <p className="st-muted">
+              Loading account information...
+            </p>
+          ) : (
+            <>
+              <div className="st-profile">
+                <div className="st-avatar">
+                  {initial}
+                </div>
+
+                <div className="st-profile-content">
+                  <h3>{displayName}</h3>
+
+                  <p>
+                    {user?.email || 'Not signed in'}
+                  </p>
+
+                  <span
+                    className={`st-status ${user ? 'active' : 'inactive'}`}
+                  >
+                    {user && <CheckCircle2 size={14} />}
+
+                    {user
+                      ? 'Authenticated'
+                      : 'Signed Out'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="st-information">
+                <div className="st-info-row">
+                  <span>
+                    <Mail size={17} />
+                    Email Address
+                  </span>
+
+                  <strong>
+                    {user?.email || '-'}
+                  </strong>
+                </div>
+
+                <div className="st-info-row">
+                  <span>
+                    <ShieldCheck size={17} />
+                    Authentication
+                  </span>
+
+                  <strong>Firebase</strong>
+                </div>
+
+                <div className="st-info-row">
+                  <span>
+                    <UserRound size={17} />
+                    Sign-in Method
+                  </span>
+
+                  <strong>
+                    {user ? signInMethod : '-'}
+                  </strong>
+                </div>
+              </div>
+            </>
+          )}
+        </section>
+
+        <section className="st-card">
+          <div className="st-card-heading">
+            <Monitor size={23} />
+            <h2>Workspace Information</h2>
+          </div>
+
+          <div className="st-information">
+            <div className="st-info-row">
+              <span>Application</span>
+              <strong>MECHORA</strong>
             </div>
-            <div>
-                <h2>{title}</h2>
-                <p>{description}</p>
+
+            <div className="st-info-row">
+              <span>Version</span>
+              <strong>1.0.0 Prototype</strong>
             </div>
-        </div>
-    );
+
+            <div className="st-info-row">
+              <span>Environment</span>
+
+              <strong className="st-cyan">
+                Simulation Mode
+              </strong>
+            </div>
+
+            <div className="st-info-row">
+              <span>
+                <Database size={17} />
+                Data Storage
+              </span>
+
+              <strong>Local Storage</strong>
+            </div>
+
+            <div className="st-info-row">
+              <span>AI Engine</span>
+
+              <strong>
+                Frontend Simulation
+              </strong>
+            </div>
+
+            <div className="st-info-row">
+              <span>Backend</span>
+
+              <strong className="st-yellow">
+                In Development
+              </strong>
+            </div>
+          </div>
+        </section>
+
+        <section className="st-card st-security-card">
+          <div className="st-card-heading">
+            <ShieldCheck size={23} />
+            <h2>Account Session</h2>
+          </div>
+
+          <p className="st-description">
+            Manage your current MECHORA workspace session.
+            Signing out will end your Firebase authentication session.
+          </p>
+
+          {error && (
+            <div className="st-error" role="alert">
+              {error}
+            </div>
+          )}
+
+          {user ? (
+            <button
+              className="st-logout-button"
+              onClick={handleLogout}
+              disabled={loggingOut}
+            >
+              <LogOut size={19} />
+
+              {loggingOut
+                ? 'Signing Out...'
+                : 'Sign Out'}
+            </button>
+          ) : (
+            !loading && (
+              <Link
+                className="st-login-button"
+                to="/login"
+              >
+                Go to Login
+              </Link>
+            )
+          )}
+        </section>
+      </div>
+    </main>
+  )
 }
 
-export default function Settings() {
-    const [form, setForm] = useState<SettingsData>(loadSettings);
-    const [message, setMessage] = useState("");
-
-    const update = <K extends keyof SettingsData>(key: K, value: SettingsData[K]) => {
-        setForm((prev) => ({ ...prev, [key]: value }));
-        setMessage("");
-    };
-
-    const handleSubmit = (e: FormEvent) => {
-        e.preventDefault();
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(form));
-            setMessage("Settings saved.");
-        } catch {
-            setMessage("Could not save settings in this browser.");
-        }
-    };
-
-    const reset = () => {
-        setForm(DEFAULTS);
-        setMessage("Default values restored. Click Save to keep them.");
-    };
-
-    return (
-        <div className="st-page">
-            <header className="st-header">
-                <div>
-                    <h1>Settings</h1>
-                    <p>Manage your profile, machine limits, and notifications.</p>
-                </div>
-                <span className="st-badge">
-                    <span className="st-dot" /> Simulation Data
-                </span>
-            </header>
-
-            <form onSubmit={handleSubmit}>
-                <section className="st-card">
-                    <SectionTitle icon={User} title="Profile" description="Your account information." />
-                    <div className="st-grid">
-                        <label>
-                            Full name
-                            <input required value={form.name} onChange={(e) => update("name", e.target.value)} />
-                        </label>
-                        <label>
-                            Email
-                            <input type="email" required value={form.email} onChange={(e) => update("email", e.target.value)} />
-                        </label>
-                        <label>
-                            Role
-                            <select value={form.role} onChange={(e) => update("role", e.target.value)}>
-                                <option>Supervisor</option>
-                                <option>Technician</option>
-                                <option>Operator</option>
-                            </select>
-                        </label>
-                    </div>
-                </section>
-
-                <section className="st-card">
-                    <SectionTitle icon={Gauge} title="Machine Thresholds" description="Limits used to trigger warnings." />
-                    <div className="st-grid">
-                        <label>
-                            Max temperature (°C)
-                            <input type="number" min="0" max="200" required value={form.maxTemperature} onChange={(e) => update("maxTemperature", e.target.value)} />
-                        </label>
-                        <label>
-                            Max vibration (mm/s)
-                            <input type="number" min="0" max="50" step="0.1" required value={form.maxVibration} onChange={(e) => update("maxVibration", e.target.value)} />
-                        </label>
-                    </div>
-                </section>
-
-                <section className="st-card">
-                    <SectionTitle icon={Bell} title="Notifications" description="Choose what you want to be told about." />
-                    {TOGGLES.map(({ key, title, description }) => (
-                        <label className="st-toggle" key={key}>
-                            <span>
-                                <strong>{title}</strong>
-                                <small>{description}</small>
-                            </span>
-                            <input type="checkbox" role="switch" checked={form[key]} onChange={(e) => update(key, e.target.checked)} />
-                        </label>
-                    ))}
-                </section>
-
-                <div className="st-actions">
-                    <span role="status">{message}</span>
-                    <button type="button" className="st-button" onClick={reset}>Reset</button>
-                    <button type="submit" className="st-button st-primary">
-                        <Save size={18} /> Save Changes
-                    </button>
-                </div>
-            </form>
-        </div>
-    );
-}
+export default Settings

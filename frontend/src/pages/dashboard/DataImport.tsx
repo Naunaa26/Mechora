@@ -9,12 +9,16 @@ import {
   Database,
   Trash2,
 } from 'lucide-react'
+
 import {
   parseMachineCSV,
   saveImportedMachines,
   clearImportedMachines,
 } from '../../services/machineData'
+
 import type { Machine } from '../../services/machineData'
+import { recordActivity } from '../../services/activityData'
+
 import './DataImport.css'
 
 function DataImport() {
@@ -92,9 +96,19 @@ function DataImport() {
 
     try {
       saveImportedMachines(machines)
+
+      const logged = recordActivity(
+        'Data Import',
+        'Machine Data Imported',
+        `${machines.length} machine records imported from ${fileName}.`
+      )
+
       setImported(true)
+
       setMessage(
-        `${machines.length} machine records imported successfully.`
+        logged
+          ? `${machines.length} machine records imported successfully.`
+          : 'Data imported, but the activity log could not be saved.'
       )
     } catch {
       setErrors(['Unable to save the imported data.'])
@@ -104,6 +118,7 @@ function DataImport() {
   function handleReset() {
     try {
       clearImportedMachines()
+
       setMachines([])
       setFileName('')
       setErrors([])
@@ -119,7 +134,10 @@ function DataImport() {
       <div className="di-heading">
         <div>
           <h1>Data Import</h1>
-          <p>Upload and validate industrial machine data.</p>
+
+          <p>
+            Upload and validate industrial machine data.
+          </p>
         </div>
 
         <button
@@ -169,10 +187,15 @@ function DataImport() {
 
           <div>
             <h3>{fileName}</h3>
-            <p>{machines.length} valid machine records</p>
+
+            <p>
+              {machines.length} valid machine records
+            </p>
           </div>
 
-          <span className="di-file-type">CSV</span>
+          <span className="di-file-type">
+            CSV
+          </span>
         </div>
       )}
 
@@ -236,14 +259,21 @@ function DataImport() {
           </div>
 
           <div className="di-actions">
-            <p>Import replaces the current simulation dataset.</p>
+            <p>
+              Import replaces the current simulation dataset.
+            </p>
 
             <button
               className="di-primary-button"
-              disabled={errors.length > 0 || imported || reading}
+              disabled={
+                errors.length > 0 ||
+                imported ||
+                reading
+              }
               onClick={handleImport}
             >
               <Database size={18} />
+
               {imported ? 'Imported' : 'Import Data'}
             </button>
           </div>

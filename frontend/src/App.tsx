@@ -17,10 +17,11 @@ import Login from './pages/public/Login'
 import Dashboard from './pages/dashboard/Dashboard'
 import MachineMonitoring from './pages/dashboard/MachineMonitoring'
 import DataImport from './pages/dashboard/DataImport'
-import Diagnostics from './pages/dashboard/Diagnostics'
+import AIDiagnostics from './pages/dashboard/AIDiagnostics'
 import Maintenance from './pages/dashboard/Maintenance'
-import ActivityHistory from './pages/dashboard/ActivityHistory';
+import ActivityHistory from './pages/dashboard/ActivityHistory'
 import Settings from './pages/dashboard/Settings'
+
 import DashboardLayout from './layouts/DashboardLayout'
 
 import './Theme.css'
@@ -49,37 +50,12 @@ function App() {
 
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<Dashboard />} />
-
-          <Route
-            path="machines"
-            element={<MachineMonitoring />}
-          />
-
-          <Route
-            path="import"
-            element={<DataImport />}
-          />
-
-          <Route
-            path="diagnostics"
-            element={<Diagnostics />}
-          />
-
-          <Route
-            path="maintenance"
-            element={<Maintenance />}
-          />
-
-          <Route
-            path="history"
-            element={<ActivityHistory />}
-          />
-
-          <Route
-            path="settings"
-            element={<Settings />}
-          />
-
+          <Route path="machines" element={<MachineMonitoring />} />
+          <Route path="import" element={<DataImport />} />
+          <Route path="diagnostics" element={<AIDiagnostics />} />
+          <Route path="maintenance" element={<Maintenance />} />
+          <Route path="history" element={<ActivityHistory />} />
+          <Route path="settings" element={<Settings />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -20,7 +20,7 @@ import DataImport from './pages/dashboard/DataImport'
 import Diagnostics from './pages/dashboard/Diagnostics'
 import Maintenance from './pages/dashboard/Maintenance'
 import ActivityHistory from './pages/dashboard/ActivityHistory';
-
+import Settings from './pages/dashboard/Settings'
 import DashboardLayout from './layouts/DashboardLayout'
 
 import './Theme.css'
@@ -77,8 +77,9 @@ function App() {
 
           <Route
             path="settings"
-            element={<h1>Settings</h1>}
+            element={<Settings />}
           />
+
         </Route>
       </Routes>
     </BrowserRouter>

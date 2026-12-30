@@ -9,56 +9,8 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
+import { MOCK_WORK_ORDERS, type WorkOrder } from '../../services/mockData';
 import './Maintenance.css';
-
-interface WorkOrder {
-  id: string;
-  asset: string;
-  issue: string;
-  technician: string;
-  priority: 'CRITICAL' | 'HIGH' | 'ROUTINE';
-  dueDate: string;
-  status: 'IN PROGRESS' | 'SCHEDULED' | 'COMPLETED';
-}
-
-const INITIAL_ORDERS: WorkOrder[] = [
-  {
-    id: 'WO-2026-084',
-    asset: 'Rotary Turbocompressor-04',
-    issue: 'Main Shaft Bearing Assembly #2 Replacement',
-    technician: 'M. Vance',
-    priority: 'CRITICAL',
-    dueDate: 'Dec 31, 2026',
-    status: 'IN PROGRESS',
-  },
-  {
-    id: 'WO-2026-085',
-    asset: 'Pump Unit-02',
-    issue: 'Hydraulic Seal Leak & Pressure Calibration',
-    technician: 'S. Lin',
-    priority: 'HIGH',
-    dueDate: 'Jan 01, 2027',
-    status: 'SCHEDULED',
-  },
-  {
-    id: 'WO-2026-086',
-    asset: 'Motor Cooling Fan #1',
-    issue: 'Dust Extraction & Grill Mesh Cleaning',
-    technician: 'T. Miller',
-    priority: 'ROUTINE',
-    dueDate: 'Jan 03, 2027',
-    status: 'SCHEDULED',
-  },
-  {
-    id: 'WO-2026-083',
-    asset: 'Air Compressor-03',
-    issue: 'Standard Lubricant Top-Up & Filter Swap',
-    technician: 'K. Patel',
-    priority: 'ROUTINE',
-    dueDate: 'Dec 29, 2026',
-    status: 'COMPLETED',
-  },
-];
 
 const SCHEDULE_ITEMS = [
   {
@@ -90,7 +42,8 @@ const SCHEDULE_ITEMS = [
 const DAYS = ['Dec 28', 'Dec 29', 'Dec 30', 'Dec 31', 'Jan 01', 'Jan 02', 'Jan 03'];
 
 export const Maintenance: React.FC = () => {
-  const [orders, setOrders] = useState<WorkOrder[]>(INITIAL_ORDERS);
+  // Data sekarang diambil dari src/services/mockData.ts
+  const [orders, setOrders] = useState<WorkOrder[]>(MOCK_WORK_ORDERS);
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
 
   // State untuk form tambah Work Order baru
@@ -128,6 +81,7 @@ export const Maintenance: React.FC = () => {
       : orders.filter((o) => o.status === statusFilter);
 
   const openCount = orders.filter((o) => o.status !== 'COMPLETED').length;
+  const scheduledCount = orders.filter((o) => o.status === 'SCHEDULED').length;
   const criticalCount = orders.filter(
     (o) => o.priority === 'CRITICAL' && o.status !== 'COMPLETED'
   ).length;
@@ -173,7 +127,7 @@ export const Maintenance: React.FC = () => {
             <span>Scheduled PM</span>
             <Calendar size={16} className="color-teal" />
           </div>
-          <div className="maint-kpi-value">8</div>
+          <div className="maint-kpi-value">{scheduledCount}</div>
           <div className="maint-kpi-sub">Preventive maintenance tasks</div>
         </div>
 

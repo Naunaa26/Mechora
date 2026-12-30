@@ -11,102 +11,21 @@ import {
   Zap,
   RefreshCw,
 } from 'lucide-react';
+import {
+  MOCK_PROBES,
+  MOCK_DIAGNOSTIC_LOGS,
+  MOCK_DIAGNOSIS_ROWS,
+  type ProbeData,
+  type DiagnosisRow,
+} from '../../services/mockData';
 import './Diagnostics.css';
-
-interface ProbeData {
-  id: 'bearing' | 'gearbox' | 'motor';
-  label: string;
-  sublabel: string;
-  status: 'critical' | 'warning' | 'normal';
-  detail: string;
-  position: { top: string; left: string };
-}
-
-interface DiagnosisRow {
-  id: number;
-  component: string;
-  type: string;
-  severity: 'CRITICAL' | 'WARNING' | 'NORMAL';
-  confidence: string;
-  action: string;
-  statusLabel: string;
-  resolved?: boolean;
-}
-
-const PROBES: ProbeData[] = [
-  {
-    id: 'bearing',
-    label: 'Probe #1: Main Shaft Bearing',
-    sublabel: 'Analyzing Spectral Frequency (Anomalous Waveform Detected)',
-    status: 'critical',
-    detail:
-      'High-frequency vibration spike (124 Hz) detected on Bearing Assembly #2. Outer race fatigue probability: 91.2%. Immediate inspection recommended.',
-    position: { top: '20%', left: '54%' },
-  },
-  {
-    id: 'gearbox',
-    label: 'Probe #2: Gearbox Output',
-    sublabel: 'Normal (0.04 mm/s)',
-    status: 'warning',
-    detail:
-      'Minor angular misalignment observed under peak load. Vibration remains within operational threshold, monitor during next scheduled shift.',
-    position: { top: '52%', left: '62%' },
-  },
-  {
-    id: 'motor',
-    label: 'Probe #3: Motor Housing',
-    sublabel: 'Stable (42.1°C)',
-    status: 'normal',
-    detail:
-      'Thermal gradient and acoustic emissions are completely stable. Cooling fan efficiency is at 98%.',
-    position: { top: '76%', left: '46%' },
-  },
-];
-
-const INITIAL_LOGS: string[] = [
-  '[14:32:01] Sampling acoustic emissions - bearing #2...',
-  '[14:32:04] Fast Fourier Transform (FFT) analysis complete',
-  '[14:32:08] CRITICAL: 124Hz peak resonance detected (Outer race fatigue probability: 91.2%)',
-  '[14:32:12] Correlating thermal drift with vibration amplitude...',
-  '[14:32:15] Generative Diagnosis: Bearing Assembly #2 wear pattern identified',
-];
-
-const INITIAL_DIAGNOSES: DiagnosisRow[] = [
-  {
-    id: 1,
-    component: 'Main Shaft Bearing Assembly #2',
-    type: 'Bearing Fatigue & Outer Race Spalling',
-    severity: 'CRITICAL',
-    confidence: '93.7% Match',
-    action: 'Immediate bearing inspection, grease check, schedule replacement',
-    statusLabel: 'ANOMALY DETECTED - WORK ORDER DRAFTED',
-  },
-  {
-    id: 2,
-    component: 'Gearbox Drive Output',
-    type: 'Slight Angular Misalignment',
-    severity: 'WARNING',
-    confidence: '76.4% Match',
-    action: 'Re-align during next scheduled downtime',
-    statusLabel: 'MONITORING',
-  },
-  {
-    id: 3,
-    component: 'Turbine Rotor Blade',
-    type: 'Aerodynamic Balance Within Spec',
-    severity: 'NORMAL',
-    confidence: '98.9% Confidence',
-    action: 'No action required',
-    statusLabel: 'OPTIMAL',
-  },
-];
 
 export const Diagnostics: React.FC = () => {
   const [isScanning, setIsScanning] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(68);
-  const [selectedProbe, setSelectedProbe] = useState<ProbeData>(PROBES[0]);
-  const [logs, setLogs] = useState<string[]>(INITIAL_LOGS);
-  const [diagnoses, setDiagnoses] = useState<DiagnosisRow[]>(INITIAL_DIAGNOSES);
+  const [selectedProbe, setSelectedProbe] = useState<ProbeData>(MOCK_PROBES[0]);
+  const [logs, setLogs] = useState<string[]>(MOCK_DIAGNOSTIC_LOGS);
+  const [diagnoses, setDiagnoses] = useState<DiagnosisRow[]>(MOCK_DIAGNOSIS_ROWS);
 
   useEffect(() => {
     if (!isScanning) return;
@@ -225,7 +144,6 @@ export const Diagnostics: React.FC = () => {
           </div>
 
           <div className="diag-machine-stage">
-            {/* Wireframe SVG Placeholder (bisa diganti <img src={machineImg} />) */}
             <div className="diag-waveform-overlay">
               <Zap size={18} />
               <div className="diag-wave-bars">
@@ -245,7 +163,7 @@ export const Diagnostics: React.FC = () => {
             </div>
 
             {/* Interactive Probes */}
-            {PROBES.map((probe) => (
+            {MOCK_PROBES.map((probe) => (
               <button
                 key={probe.id}
                 className={`diag-probe probe-${probe.status} ${
